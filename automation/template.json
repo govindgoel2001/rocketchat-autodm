@@ -1,0 +1,213 @@
+{
+  "trigger": {
+    "source": "comment",
+    "keyword": "*",
+    "media_id": "next",
+    "public_reply": "sent you a dm, tap send me the link\ncheck your dms for the KEYWORD guide\njust sent the first step in dms\ncheck your message requests too 🙌"
+  },
+  "more": [
+    {
+      "source": "story",
+      "keyword": "KEYWORD",
+      "media_id": null,
+      "public_reply": null,
+      "id": "keyword_story"
+    },
+    {
+      "source": "dm",
+      "keyword": "KEYWORD",
+      "media_id": null,
+      "public_reply": null,
+      "id": "keyword_dm"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trigger",
+      "kind": "trigger",
+      "x": 0,
+      "y": 0,
+      "data": {}
+    },
+    {
+      "id": "intro",
+      "kind": "message",
+      "x": 380,
+      "y": 0,
+      "data": {
+        "bubbles": [
+          {
+            "text": "hey, want my [topic] guide? i put [what they get] in one doc.",
+            "buttons": [
+              {
+                "id": "guide",
+                "title": "Send me the link"
+              }
+            ]
+          }
+        ],
+        "quick_replies": []
+      }
+    },
+    {
+      "id": "gate",
+      "kind": "condition",
+      "x": 760,
+      "y": 0,
+      "data": {
+        "match": "all",
+        "rules": [
+          {
+            "field": "follows",
+            "op": "is",
+            "value": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "follow",
+      "kind": "message",
+      "x": 1140,
+      "y": 250,
+      "data": {
+        "bubbles": [
+          {
+            "text": "follow @example_creator then tap below and i'll send you the guide",
+            "buttons": [
+              {
+                "id": "retry",
+                "title": "I followed"
+              }
+            ]
+          }
+        ],
+        "quick_replies": []
+      }
+    },
+    {
+      "id": "wait",
+      "kind": "delay",
+      "x": 1900,
+      "y": -220,
+      "data": {
+        "seconds": 3600
+      }
+    },
+    {
+      "id": "nudge",
+      "kind": "message",
+      "x": 2280,
+      "y": -220,
+      "data": {
+        "bubbles": [
+          {
+            "text": "building your own [topic]? check out the community for all the templates + a 1-1 walkthrough",
+            "buttons": [
+              {
+                "id": "join",
+                "title": "Join the community",
+                "url": ""
+              }
+            ]
+          }
+        ],
+        "quick_replies": []
+      }
+    },
+    {
+      "id": "guidecard",
+      "kind": "message",
+      "x": 1140,
+      "y": -90,
+      "data": {
+        "bubbles": [
+          {
+            "text": "here you go 🙌 [one useful first step from the guide]",
+            "buttons": [
+              {
+                "id": "doc",
+                "title": "📖 Get the guide",
+                "url": ""
+              }
+            ]
+          }
+        ],
+        "quick_replies": []
+      }
+    },
+    {
+      "id": "extras",
+      "kind": "message",
+      "x": 1520,
+      "y": -90,
+      "data": {
+        "bubbles": [
+          {
+            "text": "want all my builds + a 1-1 walkthrough? explore the community, book a call, or connect on linkedin.",
+            "buttons": [
+              {
+                "id": "course",
+                "title": "Community",
+                "url": ""
+              },
+              {
+                "id": "book",
+                "title": "Book a call",
+                "url": ""
+              },
+              {
+                "id": "linkedin",
+                "title": "Connect on LinkedIn",
+                "url": ""
+              }
+            ]
+          }
+        ],
+        "quick_replies": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "extras",
+      "port": "next",
+      "to": "wait"
+    },
+    {
+      "from": "follow",
+      "port": "retry",
+      "to": "gate"
+    },
+    {
+      "from": "gate",
+      "port": "no",
+      "to": "follow"
+    },
+    {
+      "from": "gate",
+      "port": "yes",
+      "to": "guidecard"
+    },
+    {
+      "from": "guidecard",
+      "port": "next",
+      "to": "extras"
+    },
+    {
+      "from": "intro",
+      "port": "guide",
+      "to": "gate"
+    },
+    {
+      "from": "trigger",
+      "port": "next",
+      "to": "intro"
+    },
+    {
+      "from": "wait",
+      "port": "next",
+      "to": "nudge"
+    }
+  ]
+}

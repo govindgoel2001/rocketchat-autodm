@@ -1,0 +1,18 @@
+{
+  "keyword": "GUIDE101",
+  "media_id": "next",
+  "instagram_handle": "example_creator",
+  "intro": "hey, want my workflow guide? i put the setup checklist, prompts, and a sample run in one doc.",
+  "delivery": "here you go 🙌 start with step 1 on page 2, then run the sandbox checklist before going live.",
+  "extras_text": "want all my templates + a 1-1 walkthrough? explore the community, book a call, or connect on linkedin.",
+  "follow_up": "building your own workflow? my community has every template + a 1-1 walkthrough to help with yours",
+  "guide_url": "https://example.invalid/guide",
+  "community_url": "https://example.invalid/community",
+  "call_url": "https://example.invalid/call",
+  "linkedin_url": "https://example.invalid/linkedin",
+  "guide_button": "📖 Get the guide",
+  "community_button": "Community",
+  "call_button": "Book a call",
+  "linkedin_button": "Connect on LinkedIn",
+  "followup_button": "Join the community"
+}

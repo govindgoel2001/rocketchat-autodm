@@ -1,0 +1,9 @@
+.env
+.env.*
+*.local.json
+campaign.json
+flow.json
+readback.json
+node_modules/
+.DS_Store
+Thumbs.db
